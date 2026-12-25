@@ -1,0 +1,15 @@
+package com.payflow.operations.entity;
+
+import jakarta.persistence.*;
+
+@Entity
+@Table(name = "settlement_payments")
+public class SettlementPayment {
+    @EmbeddedId
+    private SettlementPaymentId id;
+
+    @MapsId("settlementId") // maps the settlementId attribute of embedded id(SettlementPaymentId)
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "settlement_id", nullable = false)
+    private Settlement settlement;
+}
