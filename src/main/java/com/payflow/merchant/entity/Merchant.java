@@ -3,11 +3,18 @@ package com.payflow.merchant.entity;
 import com.payflow.common.enums.BusinessType;
 import com.payflow.common.enums.MerchantStatus;
 import jakarta.persistence.*;
+import jakarta.validation.constraints.NotNull;
+import lombok.*;
 
 import java.util.UUID;
 
 @Entity
 @Table(name = "merchants")
+@Getter
+@Setter
+@Builder
+@AllArgsConstructor
+@NoArgsConstructor
 public class Merchant {
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
@@ -27,7 +34,7 @@ public class Merchant {
     private BusinessType businessType;
 
     @Column(length = 50)
-    private String BusinessName;
+    private String businessName;
 
     @Column(length = 200)
     private String WebsiteUrl;

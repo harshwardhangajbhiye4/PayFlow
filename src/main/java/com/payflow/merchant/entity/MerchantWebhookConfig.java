@@ -1,11 +1,17 @@
 package com.payflow.merchant.entity;
 
 import jakarta.persistence.*;
+import lombok.*;
 
 import java.util.UUID;
 
 @Entity
 @Table(name = "merchant_webhook_configs")
+@Getter
+@Setter
+@Builder
+@AllArgsConstructor
+@NoArgsConstructor
 public class MerchantWebhookConfig {
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
